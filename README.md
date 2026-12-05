@@ -32,10 +32,10 @@ Run `meson build` to configure the build environment and then change to the buil
     cd build
     ninja
 
-To install, use `ninja install`, then execute with `io.elementary.shortcut-overlay`
+To install, use `ninja install`, then execute with `com.oculusdesktop.shortcut-overlay`
 
     sudo ninja install
-    io.elementary.shortcut-overlay
+    com.oculusdesktop.shortcut-overlay
 
 
 

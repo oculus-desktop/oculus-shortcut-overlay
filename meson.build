@@ -1,7 +1,7 @@
 project(
-    'io.elementary.shortcut-overlay',
+    'com.oculusdesktop.shortcut-overlay',
     'vala', 'c',
-    version: '8.1.0'
+    version: '27.0'
 )
 
 gnome = import('gnome')

@@ -2,8 +2,8 @@
 Name=Shortcuts
 GenericName=Shortcut Overlay
 Comment=View system shortcuts
-TryExec=io.elementary.shortcut-overlay
-Exec=io.elementary.shortcut-overlay
+TryExec=com.oculusdesktop.shortcut-overlay
+Exec=com.oculusdesktop.shortcut-overlay
 Icon=preferences-desktop-keyboard
 Type=Application
 Categories=Utility;Documentation;

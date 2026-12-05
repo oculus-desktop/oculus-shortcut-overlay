@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright 2019-2024 elementary, Inc. <contact@elementary.io> -->
 <component type="desktop-application">
-  <id>io.elementary.shortcut-overlay</id>
-  <launchable type="desktop-id">io.elementary.shortcut-overlay</launchable>
-  <translation type="gettext">io.elementary.shortcut-overlay</translation>
+  <id>com.oculusdesktop.shortcut-overlay</id>
+  <launchable type="desktop-id">com.oculusdesktop.shortcut-overlay</launchable>
+  <translation type="gettext">com.oculusdesktop.shortcut-overlay</translation>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0+</project_license>
 
@@ -23,7 +23,7 @@
   <content_rating type="oars-1.1" />
 
   <provides>
-    <binary>io.elementary.shortcut-overlay</binary>
+    <binary>com.oculusdesktop.shortcut-overlay</binary>
   </provides>
 
   <url type="homepage">https://oculusdesktop.com/</url>
@@ -36,6 +36,11 @@
   <project_group>Oculus Desktop</project_group>
 
   <releases>
+    <release version="27.0" date="2026-12-05" urgency="medium">
+      <description>
+        <p>Part of Oculus Desktop 27.0.</p>
+      </description>
+    </release>
     <release version="8.1.0" date="2025-05-30">
       <description>
         <ul>

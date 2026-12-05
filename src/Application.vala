@@ -18,7 +18,7 @@
 public class ShortcutOverlay.Application : Gtk.Application {
     public Application () {
         Object (
-            application_id: "io.elementary.shortcut-overlay",
+            application_id: "com.oculusdesktop.shortcut-overlay",
             flags: ApplicationFlags.FLAGS_NONE
         );
     }
