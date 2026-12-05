@@ -11,11 +11,12 @@
   <summary>View system shortcuts</summary>
   <description>
     <p></p>
+    <p>Based on upstream work by elementary, Inc.</p>
   </description>
 
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/elementary/shortcut-overlay/8.0.0/data/screenshot.png</image>
+      <image>https://raw.githubusercontent.com/oculus-desktop/oculus-shortcut-overlay/HEAD/data/screenshot.png</image>
     </screenshot>
   </screenshots>
 
@@ -25,17 +26,14 @@
     <binary>io.elementary.shortcut-overlay</binary>
   </provides>
 
-  <url type="homepage">https://elementary.io/</url>
-  <url type="bugtracker">https://github.com/elementary/shortcut-overlay/issues</url>
-  <url type="donation">https://elementary.io/get-involved#funding</url>
-  <url type="help">https://github.com/elementary/shortcut-overlay/discussions</url>
-  <url type="translate">https://l10n.elementary.io/engage/desktop/</url>
+  <url type="homepage">https://oculusdesktop.com/</url>
+  <url type="bugtracker">https://github.com/oculus-desktop/os-image/issues</url>
+  <url type="help">https://oculusdesktop.com/help</url>
 
-  <developer id="org.elementaryos">
-    <name>elementary, Inc.</name>
+  <developer id="com.oculusdesktop">
+    <name>Oculus Desktop Project</name>
   </developer>
-  <project_group>elementary</project_group>
-  <update_contact>contact_at_elementary.io</update_contact>
+  <project_group>Oculus Desktop</project_group>
 
   <releases>
     <release version="8.1.0" date="2025-05-30">
@@ -45,7 +43,7 @@
         </ul>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/shortcut-overlay/issues/150">Labels are not accessible</issue>
+        <issue>Labels are not accessible</issue>
       </issues>
     </release>
 
