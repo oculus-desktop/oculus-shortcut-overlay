@@ -146,6 +146,28 @@ public class ShortcutOverlay.ShortcutsView : Gtk.Box {
         screenshots_listbox.append (new ShortcutLabel.from_gsettings (_("Select an area to grab:"), SCHEMA_GALA, "area-screenshot"));
         screenshots_listbox.append (new ShortcutLabel.from_gsettings (_("Copy an area to clipboard:"), SCHEMA_GALA, "area-screenshot-clip"));
 
+        var tiling_listbox = new Gtk.ListBox () {
+            selection_mode = BROWSE
+        };
+
+        var tiling_header = new Granite.HeaderLabel (_("Auto-Tiling")) {
+            mnemonic_widget = tiling_listbox
+        };
+
+        var tiling_box = new Gtk.Box (VERTICAL, 0);
+        tiling_box.append (tiling_header);
+        tiling_box.append (tiling_listbox);
+
+        tiling_listbox.append (new ShortcutLabel.from_gsettings (_("Tile this workspace:"), SCHEMA_GALA, "tiling-toggle"));
+        tiling_listbox.append (new ShortcutLabel.from_gsettings (_("Float or tile window:"), SCHEMA_GALA, "tiling-float"));
+        tiling_listbox.append (new ShortcutLabel.from_gsettings (_("Flip split:"), SCHEMA_GALA, "tiling-flip"));
+        tiling_listbox.append (new ShortcutLabel.from_gsettings (_("Stack or unstack window:"), SCHEMA_GALA, "tiling-stack"));
+        tiling_listbox.append (new ShortcutLabel.from_gsettings (_("Next stacked window:"), SCHEMA_GALA, "tiling-stack-next"));
+        tiling_listbox.append (new ShortcutLabel.from_gsettings (_("Previous stacked window:"), SCHEMA_GALA, "tiling-stack-previous"));
+        tiling_listbox.append (new ShortcutLabel (_("Focus neighbor:"), directional_accels ("tiling-focus-left")));
+        tiling_listbox.append (new ShortcutLabel (_("Swap with neighbor:"), directional_accels ("tiling-move-left")));
+        tiling_listbox.append (new ShortcutLabel (_("Resize:"), directional_accels ("tiling-resize-left")));
+
         var column_start = new Gtk.Box (VERTICAL, 24);
         column_start.append (windows_box);
         column_start.append (workspaces_box);
@@ -153,10 +175,31 @@ public class ShortcutOverlay.ShortcutsView : Gtk.Box {
         var column_end = new Gtk.Box (VERTICAL, 24);
         column_end.append (system_box);
         column_end.append (screenshots_box);
+        column_end.append (tiling_box);
 
         spacing = 48;
         append (column_start);
         append (new Gtk.Separator (Gtk.Orientation.VERTICAL));
         append (column_end);
+    }
+
+    /**
+     * The four directional shortcuts share their modifiers, so one row shows them once with the arrow keys.
+     * `left_key` is the binding for the left arrow; if it was changed to something that isn't an arrow, that
+     * binding is shown as it is.
+     */
+    private static string[] directional_accels (string left_key) {
+        var values = new Settings (SCHEMA_GALA).get_strv (left_key);
+        if (values.length == 0 || values[0] == "") {
+            return {""};
+        }
+
+        if (!values[0].has_suffix ("Left")) {
+            return Granite.accel_to_string (values[0]).split (" + ");
+        }
+
+        var parts = Granite.accel_to_string (values[0]).split (" + ");
+        parts[parts.length - 1] = "←↑↓→";
+        return parts;
     }
 }
