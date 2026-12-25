@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Stand-ins for the desktop's schemas, with only the keys the overlay reads, all unset -->
+<schemalist>
+  <schema path="/org/gnome/desktop/wm/keybindings/" id="org.gnome.desktop.wm.keybindings">
+    <key type="as" name="close"><default>[]</default></key>
+    <key type="as" name="switch-windows"><default>[]</default></key>
+    <key type="as" name="toggle-maximized"><default>[]</default></key>
+    <key type="as" name="move-to-workspace-left"><default>[]</default></key>
+    <key type="as" name="move-to-workspace-right"><default>[]</default></key>
+    <key type="as" name="switch-to-workspace-left"><default>[]</default></key>
+    <key type="as" name="switch-to-workspace-right"><default>[]</default></key>
+  </schema>
+  <schema path="/io/elementary/desktop/wm/keybindings/" id="io.elementary.desktop.wm.keybindings">
+    <key type="as" name="minimize-all"><default>[]</default></key>
+    <key type="as" name="pip"><default>[]</default></key>
+    <key type="as" name="toggle-multitasking-view"><default>[]</default></key>
+    <key type="as" name="switch-to-workspace-first"><default>[]</default></key>
+    <key type="as" name="switch-to-workspace-last"><default>[]</default></key>
+    <key type="as" name="cycle-workspaces-next"><default>[]</default></key>
+    <key type="as" name="panel-main-menu"><default>[]</default></key>
+    <key type="as" name="zoom-in"><default>[]</default></key>
+    <key type="as" name="zoom-out"><default>[]</default></key>
+    <key type="as" name="screenshot"><default>[]</default></key>
+    <key type="as" name="screenshot-clip"><default>[]</default></key>
+    <key type="as" name="window-screenshot"><default>[]</default></key>
+    <key type="as" name="window-screenshot-clip"><default>[]</default></key>
+    <key type="as" name="area-screenshot"><default>[]</default></key>
+    <key type="as" name="area-screenshot-clip"><default>[]</default></key>
+    <key type="as" name="tiling-toggle"><default>[]</default></key>
+    <key type="as" name="tiling-float"><default>[]</default></key>
+    <key type="as" name="tiling-flip"><default>[]</default></key>
+    <key type="as" name="tiling-stack"><default>[]</default></key>
+    <key type="as" name="tiling-stack-next"><default>[]</default></key>
+    <key type="as" name="tiling-stack-previous"><default>[]</default></key>
+    <key type="as" name="tiling-focus-left"><default>[]</default></key>
+    <key type="as" name="tiling-move-left"><default>[]</default></key>
+    <key type="as" name="tiling-resize-left"><default>[]</default></key>
+  </schema>
+  <schema path="/org/gnome/settings-daemon/plugins/media-keys/" id="org.gnome.settings-daemon.plugins.media-keys">
+    <key type="s" name="screensaver"><default>'&lt;Super&gt;l'</default></key>
+    <key type="as" name="logout"><default>[]</default></key>
+    <key type="as" name="on-screen-keyboard"><default>[]</default></key>
+    <key type="as" name="screenreader"><default>[]</default></key>
+  </schema>
+  <schema path="/org/gnome/mutter/keybindings/" id="org.gnome.mutter.keybindings">
+    <key type="as" name="toggle-tiled-left"><default>[]</default></key>
+    <key type="as" name="toggle-tiled-right"><default>[]</default></key>
+    <key type="as" name="switch-monitor"><default>[]</default></key>
+  </schema>
+  <schema path="/io/elementary/panel/keybindings/" id="io.elementary.panel.keybindings">
+    <key type="as" name="open-menu-notifications"><default>[]</default></key>
+  </schema>
+  <schema path="/org/gnome/desktop/input-sources/" id="org.gnome.desktop.input-sources">
+    <key type="as" name="xkb-options"><default>[]</default></key>
+  </schema>
+</schemalist>

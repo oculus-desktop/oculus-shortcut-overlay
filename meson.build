@@ -24,22 +24,38 @@ config_file = configure_file(
 subdir('data')
 subdir('po')
 
-executable(
-    meson.project_name(),
-    'src/Application.vala',
+overlay_sources = files(
     'src/MainWindow.vala',
     'src/ShortcutLabel.vala',
-    'src/Views/ShortcutsView.vala',
+    'src/Views/ShortcutsView.vala'
+)
+
+overlay_deps = [
+    dependency('glib-2.0'),
+    dependency('gobject-2.0'),
+    dependency('granite-9', version: '>= 9.0.0'),
+    dependency('gtk4'),
+    dependency('gee-0.8'),
+    dependency('pantheon-wayland-1'),
+    meson.get_compiler('vala').find_library('posix')
+]
+
+overlay = executable(
+    meson.project_name(),
+    'src/Application.vala',
+    overlay_sources,
     gresource,
     config_file,
-    dependencies: [
-        dependency('glib-2.0'),
-        dependency('gobject-2.0'),
-        dependency('granite-9', version: '>= 9.0.0'),
-        dependency('gtk4'),
-        dependency('gee-0.8'),
-        dependency('pantheon-wayland-1'),
-        meson.get_compiler('vala').find_library('posix'),
-    ],
+    dependencies: overlay_deps,
     install : true
 )
+
+# The overlay's own sources, built into a program that looks at what they show
+test_program = executable(
+    'test-overlay',
+    overlay_sources, config_file, files('tests' / 'overlay-test.vala'),
+    dependencies: overlay_deps,
+    build_by_default: false
+)
+
+subdir('tests')
