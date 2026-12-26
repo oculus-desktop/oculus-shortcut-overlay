@@ -15,6 +15,7 @@
     <key type="as" name="pip"><default>[]</default></key>
     <key type="as" name="toggle-multitasking-view"><default>[]</default></key>
     <key type="as" name="switch-to-workspace-first"><default>[]</default></key>
+    <key type="as" name="switch-to-workspace-end"><default>[]</default></key>
     <key type="as" name="switch-to-workspace-last"><default>[]</default></key>
     <key type="as" name="cycle-workspaces-next"><default>[]</default></key>
     <key type="as" name="panel-main-menu"><default>[]</default></key>
@@ -52,5 +53,9 @@
   </schema>
   <schema path="/org/gnome/desktop/input-sources/" id="org.gnome.desktop.input-sources">
     <key type="as" name="xkb-options"><default>[]</default></key>
+  </schema>
+  <!-- The keys as an older Gala has them -->
+  <schema path="/test/older-gala/" id="test.older-gala.keybindings">
+    <key type="as" name="switch-to-workspace-last"><default>[]</default></key>
   </schema>
 </schemalist>

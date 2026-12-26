@@ -64,6 +64,18 @@ private void shortcuts_show_as_they_are_set () {
     assert_cmpstr (shortcut (view, "Notifications Menu:"), CompareOperator.EQ, "Disabled");
 }
 
+// Gala's new key is the one shown, and the old one with an older Gala
+private void the_new_workspace_key_follows_gala () {
+    var settings = new Settings ("io.elementary.desktop.wm.keybindings");
+    settings.set_strv ("switch-to-workspace-end", { "<Super>End" });
+    settings.set_strv ("switch-to-workspace-last", { "<Super>F12" });
+    var view = new ShortcutOverlay.ShortcutsView ();
+    assert_cmpstr (shortcut (view, "Switch to new:"), CompareOperator.EQ, expected ("<Super>End"));
+
+    var older = SettingsSchemaSource.get_default ().lookup ("test.older-gala.keybindings", true);
+    assert_cmpstr (ShortcutOverlay.ShortcutsView.new_workspace_key (older), CompareOperator.EQ, "switch-to-workspace-last");
+}
+
 private void directions_are_shown_once_with_arrows () {
     var settings = new Settings ("io.elementary.desktop.wm.keybindings");
     settings.set_strv ("tiling-focus-left", { "<Super>Left" });
@@ -201,6 +213,7 @@ public static int main (string[] args) {
     Granite.init ();
 
     Test.add_func ("/overlay/bindings", shortcuts_show_as_they_are_set);
+    Test.add_func ("/overlay/new-workspace", the_new_workspace_key_follows_gala);
     Test.add_func ("/overlay/directions", directions_are_shown_once_with_arrows);
     Test.add_func ("/overlay/layout-switch", the_layout_switch_follows_the_keyboard_option);
     Test.add_func ("/overlay/window", the_window_links_to_keyboard_settings);

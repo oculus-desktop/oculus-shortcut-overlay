@@ -22,6 +22,11 @@ public class ShortcutOverlay.ShortcutsView : Gtk.Box {
     private const string SCHEMA_MUTTER = "org.gnome.mutter.keybindings";
     private const string SCHEMA_PANEL = "io.elementary.panel.keybindings";
 
+    // Gala renamed this key, as Mutter owns the old name. The Gala that is installed may be from either side of that.
+    public static unowned string new_workspace_key (SettingsSchema gala) {
+        return gala.has_key ("switch-to-workspace-end") ? "switch-to-workspace-end" : "switch-to-workspace-last";
+    }
+
     construct {
         var windows_listbox = new Gtk.ListBox () {
             /* NONE will make screen reader announce "not selected" */
@@ -62,7 +67,8 @@ public class ShortcutOverlay.ShortcutsView : Gtk.Box {
         workspaces_listbox.append (new ShortcutLabel.from_gsettings (_("Switch left:"), SCHEMA_WM, "switch-to-workspace-left"));
         workspaces_listbox.append (new ShortcutLabel.from_gsettings (_("Switch right:"), SCHEMA_WM, "switch-to-workspace-right"));
         workspaces_listbox.append (new ShortcutLabel.from_gsettings (_("Switch to first:"), SCHEMA_GALA, "switch-to-workspace-first"));
-        workspaces_listbox.append (new ShortcutLabel.from_gsettings (_("Switch to new:"), SCHEMA_GALA, "switch-to-workspace-last"));
+        var gala = SettingsSchemaSource.get_default ().lookup (SCHEMA_GALA, true);
+        workspaces_listbox.append (new ShortcutLabel.from_gsettings (_("Switch to new:"), SCHEMA_GALA, new_workspace_key (gala)));
         workspaces_listbox.append (new ShortcutLabel.from_gsettings (_("Cycle workspaces:"), SCHEMA_GALA, "cycle-workspaces-next"));
 
         var input_settings = new GLib.Settings ("org.gnome.desktop.input-sources");
