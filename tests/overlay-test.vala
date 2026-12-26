@@ -192,6 +192,27 @@ private void running_it_again_closes_it () {
     }
 }
 
+// The stand-in schemas the cases change
+private const string[] CHANGED_SCHEMAS = {
+    "org.gnome.desktop.wm.keybindings", "org.gnome.settings-daemon.plugins.media-keys", "org.gnome.desktop.input-sources",
+    "io.elementary.panel.keybindings", "io.elementary.desktop.wm.keybindings"
+};
+
+// The fixture of the cases that set shortcuts: each starts from, and leaves, the default settings
+private void reset_settings () {
+    foreach (unowned var id in CHANGED_SCHEMAS) {
+        var settings = new Settings (id);
+        string[] keys = settings.settings_schema.list_keys ();
+        foreach (unowned var key in keys) {
+            settings.reset (key);
+        }
+    }
+}
+
+private void add_settings_case (TestSuite suite, string name, owned TestFixtureFunc test) {
+    suite.add (new TestCase (name, reset_settings, (owned) test, reset_settings));
+}
+
 public static int main (string[] args) {
     // "--overlay PATH" is ours; the rest is for GLib.Test
     string[] rest = { args[0] };
@@ -203,7 +224,24 @@ public static int main (string[] args) {
         }
     }
 
+    // A session bus of our own, up before any thread is started. up () takes the display and the runtime folder away
+    // along with the session bus, so they are put back.
+    string[] names = { "DISPLAY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR" };
+    string?[] before = {};
+    foreach (unowned var name in names) {
+        before += Environment.get_variable (name);
+    }
+    var bus = new TestDBus (TestDBusFlags.NONE);
+    bus.up ();
+    for (var i = 0; i < names.length; i++) {
+        if (before[i] != null) {
+            Environment.set_variable (names[i], before[i], true);
+        }
+    }
+    // Nothing on the real system bus is reached either
+    Environment.set_variable ("DBUS_SYSTEM_BUS_ADDRESS", bus.get_bus_address (), true);
     if (!Gtk.init_check ()) {
+        bus.stop ();
         return 77;
     }
 
@@ -212,14 +250,25 @@ public static int main (string[] args) {
     Log.set_always_fatal (LogLevelFlags.LEVEL_ERROR | LogLevelFlags.LEVEL_CRITICAL);
     Granite.init ();
 
-    Test.add_func ("/overlay/bindings", shortcuts_show_as_they_are_set);
-    Test.add_func ("/overlay/new-workspace", the_new_workspace_key_follows_gala);
-    Test.add_func ("/overlay/directions", directions_are_shown_once_with_arrows);
-    Test.add_func ("/overlay/layout-switch", the_layout_switch_follows_the_keyboard_option);
-    Test.add_func ("/overlay/window", the_window_links_to_keyboard_settings);
+    var suite = new TestSuite ("overlay");
+    add_settings_case (suite, "bindings", shortcuts_show_as_they_are_set);
+    add_settings_case (suite, "new-workspace", the_new_workspace_key_follows_gala);
+    add_settings_case (suite, "directions", directions_are_shown_once_with_arrows);
+    add_settings_case (suite, "layout-switch", the_layout_switch_follows_the_keyboard_option);
+    add_settings_case (suite, "window", the_window_links_to_keyboard_settings);
     if (overlay_path != null) {
-        Test.add_func ("/overlay/toggle", running_it_again_closes_it);
+        add_settings_case (suite, "toggle", running_it_again_closes_it);
     }
+    TestSuite.get_root ().add_suite ((owned) suite);
 
-    return Test.run ();
+    var result = Test.run ();
+    // Stop the private bus without ending this process over its connections to it
+    try {
+        Bus.get_sync (BusType.SESSION).exit_on_close = false;
+        Bus.get_sync (BusType.SYSTEM).exit_on_close = false;
+    } catch (IOError e) {
+        error ("%s", e.message);
+    }
+    bus.stop ();
+    return result;
 }
