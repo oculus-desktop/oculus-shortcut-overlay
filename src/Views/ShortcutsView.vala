@@ -30,7 +30,7 @@ public class ShortcutOverlay.ShortcutsView : Gtk.Box {
     construct {
         var windows_listbox = new Gtk.ListBox () {
             /* NONE will make screen reader announce "not selected" */
-            selection_mode = BROWSE
+            selection_mode = NONE
         };
 
         var windows_header = new Granite.HeaderLabel (_("Windows")) {
@@ -52,7 +52,7 @@ public class ShortcutOverlay.ShortcutsView : Gtk.Box {
         windows_listbox.append (new ShortcutLabel.from_gsettings (_("Picture in Picture Mode:"), SCHEMA_GALA, "pip"));
 
         var workspaces_listbox = new Gtk.ListBox () {
-            selection_mode = BROWSE
+            selection_mode = NONE
         };
 
         var workspaces_header = new Granite.HeaderLabel (_("Workspaces")) {
@@ -112,7 +112,7 @@ public class ShortcutOverlay.ShortcutsView : Gtk.Box {
         }
 
         var system_listbox = new Gtk.ListBox () {
-            selection_mode = BROWSE
+            selection_mode = NONE
         };
 
         var system_header = new Granite.HeaderLabel (_("System")) {
@@ -135,7 +135,7 @@ public class ShortcutOverlay.ShortcutsView : Gtk.Box {
         system_listbox.append (new ShortcutLabel.from_gsettings (_("Toggle screen reader:"), SCHEMA_MEDIA, "screenreader"));
 
         var screenshots_listbox = new Gtk.ListBox () {
-            selection_mode = BROWSE
+            selection_mode = NONE
         };
 
         var screenshots_header = new Granite.HeaderLabel (_("Screenshots")) {
@@ -154,7 +154,7 @@ public class ShortcutOverlay.ShortcutsView : Gtk.Box {
         screenshots_listbox.append (new ShortcutLabel.from_gsettings (_("Copy an area to clipboard:"), SCHEMA_GALA, "area-screenshot-clip"));
 
         var tiling_listbox = new Gtk.ListBox () {
-            selection_mode = BROWSE
+            selection_mode = NONE
         };
 
         var tiling_header = new Granite.HeaderLabel (_("Auto-Tiling")) {
