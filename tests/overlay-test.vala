@@ -129,6 +129,8 @@ private void the_window_links_to_keyboard_settings () {
     window.present ();
     settle (300);
 
+    // A flat window, which themes can turn to glass
+    assert_true (window.has_css_class ("glass"));
     assert_false (window.resizable);
     assert_cmpstr (window.title, CompareOperator.EQ, "Shortcuts");
     assert_cmpuint (all (window, typeof (ShortcutOverlay.ShortcutsView)).length, CompareOperator.EQ, 1);

@@ -32,15 +32,19 @@ public class ShortcutOverlay.MainWindow : Gtk.Window, PantheonWayland.ExtendedBe
         };
 
         var box = new Granite.Box (VERTICAL, DOUBLE);
+        box.add_css_class ("shortcuts");
         box.append (shortcuts_view);
         box.append (settings_button);
-        child = box;
+        var header = new Gtk.HeaderBar ();
+        header.add_css_class (Granite.STYLE_CLASS_FLAT);
+        header.add_css_class (Granite.STYLE_CLASS_DEFAULT_DECORATION);
 
-        var titlebar = new Gtk.HeaderBar ();
-        titlebar.add_css_class (Granite.STYLE_CLASS_FLAT);
-        titlebar.add_css_class (Granite.STYLE_CLASS_DEFAULT_DECORATION);
-
-        set_titlebar (titlebar);
+        // A flat window, which Stained Glass turns to glass: the header bar is part of the page
+        titlebar = new Gtk.Grid () { visible = false };
+        var page = new Marble.FlatPage ();
+        page.append (header);
+        page.append (box);
+        child = page;
 
         child.realize.connect (() => {
             connect_to_shell ();

@@ -35,6 +35,9 @@ overlay_deps = [
     dependency('gobject-2.0'),
     dependency('granite-9', version: '>= 9.0.0'),
     dependency('gtk4'),
+    dependency('marble-9'),
+    # marble-9.vapi refers to Adw and ships no .deps file saying so
+    dependency('libadwaita-1'),
     dependency('gee-0.8'),
     dependency('pantheon-wayland-1'),
     meson.get_compiler('vala').find_library('posix')
