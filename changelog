@@ -1,0 +1,31 @@
+* Mon Dec 28 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-9
+- feat: blend the window into Stained Glass, with Marble's flat page
+
+* Sun Dec 27 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-8
+- fix: do not highlight a row in the shortcut lists
+
+* Sat Dec 26 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-7
+- test: reset settings through a GLib.Test fixture, own a private bus with GTestDBus
+
+* Sat Dec 26 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-6
+- fix: show Gala's renamed last-workspace shortcut
+
+* Fri Dec 25 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-5
+- ci: release from a green main
+- test: cover the shown shortcuts and closing on a second run; run tests in CI
+
+* Thu Dec 17 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-4
+- The hide-all-windows shortcut is labelled as hide or restore
+
+* Sun Dec 13 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-3
+- Show the Hide all windows shortcut
+
+* Sat Dec 12 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-2
+- Auto-Tiling section listing the tiling shortcuts
+
+* Sat Dec 05 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-1
+- Oculus Desktop 27.0: version and tag 27.0-1 (upstream base 8.1.0); app IDs are com.oculusdesktop.*
+
+* Thu Dec 03 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.1.0-1
+- Initial package from tag 8.1.0
+
